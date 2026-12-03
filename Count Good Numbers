@@ -1,0 +1,21 @@
+class Solution {
+    long MOD = 1_000_000_007;
+    public int countGoodNumbers(long n) {
+        long even = ( n + 1) / 2;
+        long odd = n / 2;
+        return (int) ((power(5, even) * power(4, odd)) % MOD);
+
+    }
+    private long power(long base, long expr){
+        long result = 1;
+        base %= MOD;
+        while (expr > 0) {
+            if(expr % 2 == 1) {
+                result = (result * base) % MOD;
+            }
+            base = (base * base) % MOD;
+                expr /= 2;
+            }
+            return result;
+        }
+    }
