@@ -1,0 +1,15 @@
+class Solution {
+    public boolean predictTheWinner(int[] nums) {
+   int n = nums.length;
+   int[] dp = new int[n];
+   for(int left = n - 1; left >= 0; left--) {
+    dp[left] = nums[left];
+    for(int right = left + 1; right < n; right++) {
+        int pickleft = nums[left] - dp[right];
+        int pickright = nums[right] - dp[right - 1];
+        dp[right] = Math.max(pickleft, pickright);
+    }
+   }     
+   return dp[n - 1] >= 0;
+    }
+}
