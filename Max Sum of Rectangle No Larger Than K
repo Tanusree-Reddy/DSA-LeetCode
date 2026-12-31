@@ -1,0 +1,37 @@
+import java.util.*;
+
+class Solution {
+    public int maxSumSubmatrix(int[][] matrix, int k) {
+        int rows = matrix.length;
+        int cols = matrix[0].length;
+        int result = Integer.MIN_VALUE;
+
+        for (int top = 0; top < rows; top++) {
+            int[] colSums = new int[cols];
+
+            for (int bottom = top; bottom < rows; bottom++) {
+                // Accumulate row `bottom` into each column's vertical sum
+                for (int col = 0; col < cols; col++) {
+                    colSums[col] += matrix[bottom][col];
+                }
+
+                // Find max subarray sum in colSums <= k using prefix sums + TreeSet
+                TreeSet<Integer> prefixSet = new TreeSet<>();
+                prefixSet.add(0);
+
+                int prefixSum = 0;
+                for (int sum : colSums) {
+                    prefixSum += sum;
+                    // We want smallest prefix >= prefixSum - k so (prefixSum - prefix) is maximized and <= k
+                    Integer ceiling = prefixSet.ceiling(prefixSum - k);
+                    if (ceiling != null) {
+                        result = Math.max(result, prefixSum - ceiling);
+                    }
+                    prefixSet.add(prefixSum);
+                }
+            }
+        }
+
+        return result;
+    }
+}
