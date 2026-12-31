@@ -1,0 +1,23 @@
+import java.util.*;
+
+class Solution {
+    public int subarraysDivByK(int[] nums, int k) {
+        Map<Integer, Integer> remainderCount = new HashMap<>();
+        // Remainder 0 occurs once initially for subarrays starting at index 0
+        remainderCount.put(0, 1);
+
+        int prefixSum = 0;
+        int count = 0;
+
+        for (int num : nums) {
+            prefixSum += num;
+            // Normalize remainder into [0, k - 1] even when prefixSum is negative
+            int rem = ((prefixSum % k) + k) % k;
+
+            count += remainderCount.getOrDefault(rem, 0);
+            remainderCount.put(rem, remainderCount.getOrDefault(rem, 0) + 1);
+        }
+
+        return count;
+    }
+}
